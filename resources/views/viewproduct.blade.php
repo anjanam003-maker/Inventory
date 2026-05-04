@@ -13,15 +13,17 @@
     <form method="GET" action="/product">
         <div class="search-box">
             <input type="text" name="search" placeholder="Search product..." value="{{ $search ?? '' }}">
+
+             <select name="status">
+                <option value="all" {{ $status == 'all' ? 'selected' : '' }}>All</option>
+                <option value="out_of_stock" {{ $status == 'out_of_stock' ? 'selected' : '' }}>Out of Stock</option>
+                <option value="low_stock" {{ $status == 'low_stock' ? 'selected' : '' }}>Low Stock</option>
+                <option value="in_stock" {{ $status == 'in_stock' ? 'selected' : '' }}>In Stock</option>
+            </select>
+
             <button type="submit">Search</button>
         </div>
     </form>
-    <select name="status">
-        <option value="all">All</option>
-        <option value="out_of_stock" {{ $status == 'out_of_stock' ? 'selected' : '' }}>Out of Stock</option>
-        <option value="low_stock" {{ $status == 'low_stock' ? 'selected' : '' }}>Low Stock</option>
-        <option value="in_stock" {{ $status == 'in_stock' ? 'selected' : '' }}>In Stock</option>
-    </select>
     @if (session('success'))
         <span>{{ session('success') }}</span>
     @endif
@@ -47,10 +49,10 @@
 
             <tr>
                 <td>{{ $products->name }}</td>
-                <td>{{ $products->price }}</td>
+                <td>₹{{ $products->price }}</td>
                 <td>{{ $products->quantity }}</td>
-                <td>{{ $products->discount }}</td>
-                <td>{{ $products->final_price }}</td>
+                <td>{{ $products->discount }}%</td>
+                <td>₹{{ $products->final_price }}</td>
                 <td>
                     <a href="/product/{{$products->id}}/edit"><button value="submit">Edit</button></a>
 
@@ -64,11 +66,12 @@
             </tr>
 
             @endforeach
-            <div class="pagination">
-                {{ $product->appends(request()->query())->links() }}
-            </div>
+            
         </tbody>
     </table>
+    <div class="pagination">
+        {{ $product->appends(request()->query())->links() }}
+    </div>
 </div>
 
 @endsection

@@ -13,7 +13,7 @@
                     <li style="color:red">{{ $error }}</li>
                 @endforeach
             </ul>
-        @endif
+        @endif 
 
         <div class="form-group">
             <label>Name</label><br>
@@ -38,5 +38,5 @@
 
         <button value="submit">Save</button>
     </form>
-</
+</div>
 @endsection
